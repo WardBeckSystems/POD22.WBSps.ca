@@ -16,5 +16,7 @@ small form, the **micro POD-22** (the AMS-81's vertical VU, the transmitters' an
 Mounted in [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca) as `POD22.WBSps.ca/`; fed by the XTM's
 meter telemetry (no Tap code of its own: the levels come from the browser's meter engine or the Tap's `/api/mxl/rings`).
 
+Test procedure and link check: [TEST.md](TEST.md).
+
 Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 Copyright (c) 2016 Tony Kuzub. All rights reserved.
