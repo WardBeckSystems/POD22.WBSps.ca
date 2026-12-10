@@ -1,4 +1,4 @@
-/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (1@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
  * The 5.1 strip (user, 2026-12-03: "extra 5.1 strip"), in the POD-22 right of its PK LEDs (2026-12-04: "skootch the
  * 5.1 thing … to the right of the pod 22"), as the AMS-81's meters ("think AMS81"): three micro POD-22s, L / R,
