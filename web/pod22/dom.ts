@@ -20,14 +20,19 @@ export function bindPod22Dom(container: HTMLElement, cache: Pod22DomCache, minP:
   cache.ledEls = [{}, {}];
   cache.glowEls = [{}, {}];
   cache.lastLit = [{}, {}];
+  // one walk of this meter's own segments, not a querySelector('#id') each: every POD-22 on the page carries the same
+  // ids, so each '#id' lookup walked the whole document (XTM#70, a trace 2026-12-11: 23.7 s in querySelector, a 10 s
+  // task binding the transmitters' micro POD-22s)
+  const byId = new Map<string, SVGElement>();
+  container.querySelectorAll<SVGElement>('[id^="pod_led_"], [id^="pod_core_"]').forEach((el) => { if (!byId.has(el.id)) byId.set(el.id, el); });
   for (let row = 0; row < 2; row++) {
     for (let p = minP; p <= maxP; p++) {
       const rowLed = cache.ledEls[row];
       const rowGlow = cache.glowEls[row];
       const rowLast = cache.lastLit[row];
       if (rowLed && rowGlow && rowLast) {
-        rowLed[p] = container.querySelector<SVGElement>(`#pod_led_${row}_${p}`);
-        rowGlow[p] = container.querySelector<SVGElement>(`#pod_core_${row}_${p}`);
+        rowLed[p] = byId.get(`pod_led_${row}_${p}`) ?? null;
+        rowGlow[p] = byId.get(`pod_core_${row}_${p}`) ?? null;
         rowLast[p] = null;
       }
     }

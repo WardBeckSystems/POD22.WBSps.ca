@@ -59,17 +59,18 @@ export class Pod22Micro extends Pod22View {
   /** Centre y of segment p: 0 VU high on the bar, PK at the top. */
   private segY(p: number): number { return TOP + this.segs.indexOf(p) * this.pitch + this.segH / 2; }
 
+  // one tooltip for the meter, not a <title> on each of its segments (XTM#65: 5 000 of them on the transmitters' page)
   override buildShell(): string {
     const h = this.H, BAR_W = this.barW, SEG_H = this.segH;
     const x0 = this.wide ? WIDE_SCALE_W : 0; // the wide strip's left scale
-    let s = `<svg class="p22m" viewBox="0 0 ${this.W} ${h}" width="${this.W}" height="${h}" role="img" aria-label="POD-22 ${this.labels.join(' / ')}" style="display:block">
+    let s = `<svg class="p22m" viewBox="0 0 ${this.W} ${h}" width="${this.W}" height="${h}" role="img" aria-label="POD-22 ${this.labels.join(' / ')}" style="display:block"><title>POD-22 ${this.labels.join(' / ')}</title>
       <rect class="p22-bg" width="${this.W}" height="${h}" fill="#08090b"/>`;
     for (let row = 0; row < this.labels.length; row++) {
       const x = x0 + row * (BAR_W + BAR_GAP);
       for (const p of this.segs) {
         const y = this.segY(p) - SEG_H / 2;
         s += `<rect x="${x}" y="${y}" width="${BAR_W}" height="${SEG_H}" rx="0.6" fill="#06080a"/>
-          <rect id="pod_led_${row}_${p}" x="${x + 0.5}" y="${y + 0.5}" width="${BAR_W - 1}" height="${SEG_H - 1}" rx="0.5" fill="#111317" opacity="0.15"><title>${this.labels[row]} ${this.SCALE[p - this.minP] ?? ''}</title></rect>`;
+          <rect id="pod_led_${row}_${p}" x="${x + 0.5}" y="${y + 0.5}" width="${BAR_W - 1}" height="${SEG_H - 1}" rx="0.5" fill="#111317" opacity="0.15"/>`;
       }
       if (!this.mono) s += `<text class="p22-legend" x="${x + BAR_W / 2}" y="${h - 3}" text-anchor="middle" font-size="${this.wide ? WIDE_FONT : 5.5}" font-weight="700" fill="#cfd5db" font-family="Helvetica, Arial, sans-serif">${this.labels[row]}</text>`;
     }
