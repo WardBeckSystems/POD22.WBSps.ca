@@ -3,7 +3,22 @@
 
 export const LED_OFF_FILL = '#111317';
 
+/**
+ * MXL theme: the greens turn blue and the yellow ±1 VU purple; amber, orange and red stay (user, 2026-12-10: "maybe
+ * the pod 22 green should be blue", "yello vu turns purple", "orange and red remain"). The range headers' lines
+ * follow in css/themes/mxl.css.
+ */
+const MXL: Record<string, string> = { '#22c55e': '#3b82f6', '#10b981': '#38bdf8', '#facc15': '#a855f7' };
+/** 'mxl' or '' : which colour set segColor / scaleNumColor give now (the views rebuild when it changes) */
+export const colorTheme = (): string =>
+  typeof document !== 'undefined' && document.body?.classList.contains('theme-mxl') ? 'mxl' : '';
+const themed = (c: string): string => (colorTheme() && MXL[c]) || c;
+
 export function segColor(p: number, maxP: number): string {
+  return themed(segBase(p, maxP));
+}
+
+function segBase(p: number, maxP: number): string {
   if (p === maxP) return '#dc2626';                  // PK Overload deep smoked red
   if (p >= 40) return '#ef4444';                     // DISTORTION RANGE (+15 to +22)
   if (p === 25) return '#ef4444';                    // 0 VU alignment RED
@@ -16,6 +31,10 @@ export function segColor(p: number, maxP: number): string {
 }
 
 export function scaleNumColor(p: number, maxP: number): string {
+  return themed(scaleNumBase(p, maxP));
+}
+
+function scaleNumBase(p: number, maxP: number): string {
   const isPk = p === maxP;
   if (p === 25 || isPk) return '#ef4444'; // 0 and PK red
   if (p === 24 || p === 26) return '#facc15'; // -1 and +1 yellow

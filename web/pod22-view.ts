@@ -16,7 +16,7 @@ import {
   type Pod22DipSwitch
 } from './pod22/scale';
 import { POD22_PW, POD22_PH, segX } from './pod22/positions';
-import { segColor, scaleNumColor } from './pod22/colors';
+import { segColor, scaleNumColor, colorTheme } from './pod22/colors';
 import { buildPod22Shell } from './pod22/svg-shell';
 import { computeLit, frameDt } from './pod22/ballistics';
 import { bindPod22Dom, applyLit } from './pod22/dom';
@@ -49,6 +49,9 @@ export class Pod22View {
   ledEls: [Record<number, SVGElement | null>, Record<number, SVGElement | null>] = [{}, {}];
   glowEls: [Record<number, SVGElement | null>, Record<number, SVGElement | null>] = [{}, {}];
   lastLit: [Record<number, boolean | null>, Record<number, boolean | null>] = [{}, {}];
+
+  /** the colour set the shell and lit segments were drawn in (colors.ts): a theme change rebuilds them */
+  builtTheme = '';
 
   constructor(containerEl: HTMLElement | null) {
     this.container = containerEl;
@@ -120,7 +123,9 @@ export class Pod22View {
   render(model: XtmModel, levels: MeterFrameTelemetry): void {
     if (!this.container) return;
 
-    if (!this.isBuilt) {
+    const theme = colorTheme();
+    if (!this.isBuilt || theme !== this.builtTheme) {
+      this.builtTheme = theme;
       this.container.innerHTML = this.buildShell();
       this.initDom();
       this.isBuilt = true;
